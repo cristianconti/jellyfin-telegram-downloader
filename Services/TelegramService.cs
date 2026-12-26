@@ -43,6 +43,14 @@ public class TelegramService : IDisposable
 
         // Start background download worker
         _ = Task.Run(ProcessDownloadQueueAsync, _cts.Token);
+
+        // Auto-connect on startup if session and credentials exist
+        var cfg = Plugin.Instance?.Configuration;
+        var sessionPath = Path.Combine(_appPaths.PluginConfigurationsPath, "TelegramDownloader", "telegram.session");
+        if (cfg != null && cfg.ApiId > 0 && !string.IsNullOrWhiteSpace(cfg.ApiHash) && !string.IsNullOrWhiteSpace(cfg.PhoneNumber) && File.Exists(sessionPath))
+        {
+            _ = StartLoginAsync(cfg.ApiId, cfg.ApiHash, cfg.PhoneNumber);
+        }
     }
 
     public TelegramStatusDto GetStatus() => new()

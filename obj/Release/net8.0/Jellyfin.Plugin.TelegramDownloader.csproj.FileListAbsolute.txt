@@ -12,3 +12,4 @@ C:\Users\cristian\Documents\startboard\jellyfin-telegram-downloader\obj\Release\
 C:\Users\cristian\Documents\startboard\jellyfin-telegram-downloader\obj\Release\net8.0\refint\Jellyfin.Plugin.TelegramDownloader.dll
 C:\Users\cristian\Documents\startboard\jellyfin-telegram-downloader\obj\Release\net8.0\Jellyfin.Plugin.TelegramDownloader.pdb
 C:\Users\cristian\Documents\startboard\jellyfin-telegram-downloader\obj\Release\net8.0\ref\Jellyfin.Plugin.TelegramDownloader.dll
+C:\Users\cristian\Documents\startboard\jellyfin-telegram-downloader\obj\Release\net8.0\Jellyfin.Plugin.TelegramDownloader.sourcelink.json

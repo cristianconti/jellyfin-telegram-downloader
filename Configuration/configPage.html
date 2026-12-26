@@ -210,7 +210,7 @@
                     Dashboard.hideLoadingMsg();
 
                     const status = await apiFetch('TelegramDownloader/Status');
-                    if (status.State === 'Disconnected' && config.ApiId && config.ApiHash && config.PhoneNumber) {
+                    if ((status.State === 'Disconnected' || status.State === 'Error') && config.ApiId && config.ApiHash && config.PhoneNumber) {
                         await apiFetch('TelegramDownloader/Auth/Start', 'POST', {
                             ApiId: config.ApiId,
                             ApiHash: config.ApiHash,
