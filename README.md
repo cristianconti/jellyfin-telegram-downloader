@@ -1,5 +1,5 @@
 # Jellyfin Telegram downloader plugin
-Jellyfin plugin for downloading files from telegram channels and groups and put them in library media folders
+### Jellyfin plugin for downloading files from telegram channels and groups and put them in library media folders.
 
 I had been looking for a plugin like this to avoid a whole series of steps whenever my partner, while we were in front of the TV, would ask if I had a specific episode of a TV show or a certain movie. 
 
