@@ -1,0 +1,14 @@
+C:\Users\cristian\Documents\startboard\jellyfin-telegram-downloader\obj\Release\net8.0\Jellyfin.Plugin.TelegramDownloader.csproj.AssemblyReference.cache
+C:\Users\cristian\Documents\startboard\jellyfin-telegram-downloader\obj\Release\net8.0\Jellyfin.Plugin.TelegramDownloader.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\cristian\Documents\startboard\jellyfin-telegram-downloader\obj\Release\net8.0\Jellyfin.Plugin.TelegramDownloader.AssemblyInfoInputs.cache
+C:\Users\cristian\Documents\startboard\jellyfin-telegram-downloader\obj\Release\net8.0\Jellyfin.Plugin.TelegramDownloader.AssemblyInfo.cs
+C:\Users\cristian\Documents\startboard\jellyfin-telegram-downloader\obj\Release\net8.0\Jellyfin.Plugin.TelegramDownloader.csproj.CoreCompileInputs.cache
+C:\Users\cristian\Documents\startboard\jellyfin-telegram-downloader\bin\Release\net8.0\Jellyfin.Plugin.TelegramDownloader.deps.json
+C:\Users\cristian\Documents\startboard\jellyfin-telegram-downloader\bin\Release\net8.0\Jellyfin.Plugin.TelegramDownloader.dll
+C:\Users\cristian\Documents\startboard\jellyfin-telegram-downloader\bin\Release\net8.0\Jellyfin.Plugin.TelegramDownloader.pdb
+C:\Users\cristian\Documents\startboard\jellyfin-telegram-downloader\bin\Release\net8.0\WTelegramClient.dll
+C:\Users\cristian\Documents\startboard\jellyfin-telegram-downloader\obj\Release\net8.0\Jellyfin.13D40A11.Up2Date
+C:\Users\cristian\Documents\startboard\jellyfin-telegram-downloader\obj\Release\net8.0\Jellyfin.Plugin.TelegramDownloader.dll
+C:\Users\cristian\Documents\startboard\jellyfin-telegram-downloader\obj\Release\net8.0\refint\Jellyfin.Plugin.TelegramDownloader.dll
+C:\Users\cristian\Documents\startboard\jellyfin-telegram-downloader\obj\Release\net8.0\Jellyfin.Plugin.TelegramDownloader.pdb
+C:\Users\cristian\Documents\startboard\jellyfin-telegram-downloader\obj\Release\net8.0\ref\Jellyfin.Plugin.TelegramDownloader.dll

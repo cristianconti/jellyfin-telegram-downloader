@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Telegram Downloader</title>
+</head>
+<body>
+<div id="TelegramDownloaderPage" data-role="page" class="page type-interior pluginConfigurationPage" data-require="emby-input,emby-button,emby-select,emby-checkbox">
+    <div data-role="content">
+        <div class="content-primary">
+            <h2>Telegram Downloader</h2>
+
+            <!-- Section 1: Status & Login -->
+            <div class="verticalSection">
+                <h3>1. Telegram Connection</h3>
+                <p id="tgStatusText">Status: <strong>Loading...</strong></p>
+
+                <div class="inputContainer">
+                    <label class="inputLabel" for="tgApiId">API ID (from my.telegram.org)</label>
+                    <input id="tgApiId" type="number" is="emby-input" />
+                </div>
+                <div class="inputContainer">
+                    <label class="inputLabel" for="tgApiHash">API Hash</label>
+                    <input id="tgApiHash" type="text" is="emby-input" />
+                </div>
+                <div class="inputContainer">
+                    <label class="inputLabel" for="tgPhone">Phone Number (e.g. +393331234567)</label>
+                    <input id="tgPhone" type="text" is="emby-input" />
+                </div>
+                <div class="inputContainer">
+                    <label class="inputLabel" for="tgDefaultPath">Extra download folder (optional)</label>
+                    <input id="tgDefaultPath" type="text" is="emby-input" placeholder="/media/telegram" />
+                </div>
+                <div class="checkboxContainer checkboxContainer-withDescription">
+                    <label>
+                        <input id="tgScanLibrary" type="checkbox" is="emby-checkbox" />
+                        <span>Trigger Jellyfin library scan after download completes</span>
+                    </label>
+                </div>
+
+                <button id="btnSaveAndConnect" type="button" is="emby-button" class="raised button-submit block">
+                    <span>Save and Connect to Telegram</span>
+                </button>
+
+                <div id="tgAuthPrompt" style="display:none; margin-top: 1em; padding: 1em; border: 1px solid #444; border-radius: 6px;">
+                    <label class="inputLabel" id="tgAuthPromptLabel" for="tgAuthInput">Enter OTP code:</label>
+                    <input id="tgAuthInput" type="text" is="emby-input" />
+                    <button id="btnSubmitAuth" type="button" is="emby-button" class="raised button-submit" style="margin-top:0.5em;">
+                        <span>Submit</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Section 2: Search -->
+            <div class="verticalSection" style="margin-top: 2em;">
+                <h3>2. Search Channels and Groups</h3>
+                <div class="selectContainer">
+                    <label class="selectLabel" for="tgChatFilter">Channel / Group</label>
+                    <select id="tgChatFilter" is="emby-select">
+                        <option value="">All channels and groups</option>
+                    </select>
+                </div>
+                <div class="inputContainer">
+                    <label class="inputLabel" for="tgSearchQuery">Search query</label>
+                    <input id="tgSearchQuery" type="text" is="emby-input" placeholder="e.g. movie or series name..." />
+                </div>
+                <button id="btnSearch" type="button" is="emby-button" class="raised button-submit block">
+                    <span>Search</span>
+                </button>
+
+                <div id="tgSearchResults" style="margin-top: 1em;"></div>
+            </div>
+
+            <!-- Section 3: Destination & Download -->
+            <div class="verticalSection" style="margin-top: 2em;">
+                <h3>3. Destination Folder</h3>
+                <div class="selectContainer">
+                    <label class="selectLabel" for="tgBaseFolder">Library Folder (Base)</label>
+                    <select id="tgBaseFolder" is="emby-select"></select>
+                </div>
+                <div class="inputContainer">
+                    <label class="inputLabel" for="tgSubFolder">Subfolder (optional, created if it does not exist)</label>
+                    <input id="tgSubFolder" type="text" is="emby-input" placeholder="e.g. Series Name/Season 1" />
+                </div>
+            </div>
+
+            <!-- Section 4: Download Queue -->
+            <div class="verticalSection" style="margin-top: 2em;">
+                <h3>4. Downloads</h3>
+                <div id="tgDownloadsList">No active downloads.</div>
+            </div>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        (function () {
+            const pluginId = 'a7b8c9d0-1234-4567-89ab-cdef01234567';
+            const page = document.querySelector('#TelegramDownloaderPage');
+
+            function apiFetch(path, method = 'GET', body = null) {
+                const url = ApiClient.getUrl(path);
+                const opts = {
+                    type: method,
+                    url: url,
+                    contentType: 'application/json',
+                    dataType: 'json'
+                };
+                if (body !== null) {
+                    opts.data = JSON.stringify(body);
+                }
+                return ApiClient.ajax(opts);
+            }
+
+            function formatBytes(bytes) {
+                if (!bytes) return '0 B';
+                const k = 1024;
+                const sizes = ['B', 'KB', 'MB', 'GB'];
+                const i = Math.floor(Math.log(bytes) / Math.log(k));
+                return (bytes / Math.pow(k, i)).toFixed(1) + ' ' + sizes[i];
+            }
+
+            async function refreshStatus() {
+                try {
+                    const status = await apiFetch('TelegramDownloader/Status');
+                    const el = page.querySelector('#tgStatusText');
+                    el.innerHTML = 'Status: <strong>' + status.State + '</strong>' +
+                        (status.UserName ? ' (' + status.UserName + ')' : '') +
+                        (status.ErrorMessage ? ' - <span style="color:#ff6b6b;">' + status.ErrorMessage + '</span>' : '');
+
+                    const prompt = page.querySelector('#tgAuthPrompt');
+                    const label = page.querySelector('#tgAuthPromptLabel');
+                    if (status.State === 'WaitingForCode') {
+                        prompt.style.display = 'block';
+                        label.textContent = 'Enter the OTP code received on Telegram:';
+                    } else if (status.State === 'WaitingForPassword') {
+                        prompt.style.display = 'block';
+                        label.textContent = 'Enter your Telegram 2FA password:';
+                    } else {
+                        prompt.style.display = 'none';
+                    }
+
+                    if (status.State === 'Connected' && page.querySelector('#tgChatFilter').options.length <= 1) {
+                        loadChats();
+                    }
+                } catch (e) {
+                    console.error(e);
+                }
+            }
+
+            async function loadChats() {
+                try {
+                    const chats = await apiFetch('TelegramDownloader/Chats');
+                    const sel = page.querySelector('#tgChatFilter');
+                    sel.innerHTML = '<option value="">All channels and groups</option>';
+                    chats.forEach(c => {
+                        const opt = document.createElement('option');
+                        opt.value = c.Id;
+                        opt.textContent = c.Title + ' (' + c.Type + ')';
+                        sel.appendChild(opt);
+                    });
+                } catch (e) {
+                    console.error(e);
+                }
+            }
+
+            async function loadFolders() {
+                try {
+                    const folders = await apiFetch('TelegramDownloader/Folders');
+                    const sel = page.querySelector('#tgBaseFolder');
+                    sel.innerHTML = '';
+                    folders.forEach(f => {
+                        const opt = document.createElement('option');
+                        opt.value = f;
+                        opt.textContent = f;
+                        sel.appendChild(opt);
+                    });
+                } catch (e) {
+                    console.error(e);
+                }
+            }
+
+            async function refreshDownloads() {
+                try {
+                    const jobs = await apiFetch('TelegramDownloader/Downloads');
+                    const container = page.querySelector('#tgDownloadsList');
+                    if (!jobs.length) {
+                        container.textContent = 'No active downloads.';
+                        return;
+                    }
+                    container.innerHTML = jobs.map(j =>
+                        '<div style="padding:0.6em; margin-bottom:0.5em; background:rgba(255,255,255,0.05); border-radius:4px;">' +
+                        '<div><strong>' + j.FileName + '</strong> (' + j.Status + ' - ' + j.Progress + '%)</div>' +
+                        '<div style="font-size:0.85em; opacity:0.8;">' + j.DestinationPath + '</div>' +
+                        (j.Error ? '<div style="color:#ff6b6b;">' + j.Error + '</div>' : '') +
+                        '</div>'
+                    ).join('');
+                } catch (e) {
+                    console.error(e);
+                }
+            }
+
+            page.addEventListener('pageshow', function () {
+                Dashboard.showLoadingMsg();
+                ApiClient.getPluginConfiguration(pluginId).then(async function (config) {
+                    page.querySelector('#tgApiId').value = config.ApiId || '';
+                    page.querySelector('#tgApiHash').value = config.ApiHash || '';
+                    page.querySelector('#tgPhone').value = config.PhoneNumber || '';
+                    page.querySelector('#tgDefaultPath').value = config.DefaultDownloadPath || '';
+                    page.querySelector('#tgScanLibrary').checked = config.TriggerLibraryScan !== false;
+                    Dashboard.hideLoadingMsg();
+
+                    const status = await apiFetch('TelegramDownloader/Status');
+                    if (status.State === 'Disconnected' && config.ApiId && config.ApiHash && config.PhoneNumber) {
+                        await apiFetch('TelegramDownloader/Auth/Start', 'POST', {
+                            ApiId: config.ApiId,
+                            ApiHash: config.ApiHash,
+                            PhoneNumber: config.PhoneNumber
+                        });
+                    }
+                    refreshStatus();
+                });
+
+                loadFolders();
+                refreshDownloads();
+                setInterval(refreshStatus, 3000);
+                setInterval(refreshDownloads, 2500);
+            });
+
+            page.querySelector('#btnSaveAndConnect').addEventListener('click', async function () {
+                const apiId = parseInt(page.querySelector('#tgApiId').value, 10);
+                const apiHash = page.querySelector('#tgApiHash').value.trim();
+                const phone = page.querySelector('#tgPhone').value.trim();
+                const defaultPath = page.querySelector('#tgDefaultPath').value.trim();
+                const scan = page.querySelector('#tgScanLibrary').checked;
+
+                const config = await ApiClient.getPluginConfiguration(pluginId);
+                config.ApiId = apiId;
+                config.ApiHash = apiHash;
+                config.PhoneNumber = phone;
+                config.DefaultDownloadPath = defaultPath;
+                config.TriggerLibraryScan = scan;
+                await ApiClient.updatePluginConfiguration(pluginId, config);
+
+                await apiFetch('TelegramDownloader/Auth/Start', 'POST', {
+                    ApiId: apiId,
+                    ApiHash: apiHash,
+                    PhoneNumber: phone
+                });
+                loadFolders();
+                refreshStatus();
+            });
+
+            page.querySelector('#btnSubmitAuth').addEventListener('click', async function () {
+                const val = page.querySelector('#tgAuthInput').value.trim();
+                if (!val) return;
+                await apiFetch('TelegramDownloader/Auth/Input', 'POST', { Value: val });
+                page.querySelector('#tgAuthInput').value = '';
+                refreshStatus();
+            });
+
+            page.querySelector('#btnSearch').addEventListener('click', async function () {
+                const query = page.querySelector('#tgSearchQuery').value.trim();
+                const chatId = page.querySelector('#tgChatFilter').value;
+                const container = page.querySelector('#tgSearchResults');
+                container.textContent = 'Searching...';
+
+                try {
+                    let url = 'TelegramDownloader/Search?query=' + encodeURIComponent(query);
+                    if (chatId) url += '&chatId=' + encodeURIComponent(chatId);
+                    const results = await apiFetch(url);
+
+                    if (!results.length) {
+                        container.textContent = 'No results found.';
+                        return;
+                    }
+
+                    container.innerHTML = '';
+                    results.forEach(item => {
+                        const row = document.createElement('div');
+                        row.style.cssText = 'display:flex; justify-content:space-between; align-items:center; padding:0.7em; margin-bottom:0.5em; background:rgba(255,255,255,0.05); border-radius:4px; gap:1em; flex-wrap:wrap;';
+                        row.innerHTML =
+                            '<div style="flex:1; min-width:200px;">' +
+                            '<div><strong>' + item.FileName + '</strong></div>' +
+                            '<div style="font-size:0.85em; opacity:0.8;">' + item.ChatTitle + ' • ' + formatBytes(item.FileSize) + '</div>' +
+                            '</div>';
+
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.className = 'raised button-submit';
+                        btn.textContent = 'Download';
+                        btn.style.cssText = 'padding:0.5em 1em; cursor:pointer;';
+                        btn.addEventListener('click', async function () {
+                            const baseFolder = page.querySelector('#tgBaseFolder').value;
+                            const subFolder = page.querySelector('#tgSubFolder').value.trim();
+                            if (!baseFolder) {
+                                alert('Please select a base destination folder.');
+                                return;
+                            }
+                            await apiFetch('TelegramDownloader/Download', 'POST', {
+                                ChatId: item.ChatId,
+                                MessageId: item.MessageId,
+                                FileName: item.FileName,
+                                BaseFolder: baseFolder,
+                                SubFolder: subFolder || null
+                            });
+                            refreshDownloads();
+                        });
+
+                        row.appendChild(btn);
+                        container.appendChild(row);
+                    });
+                } catch (e) {
+                    container.textContent = 'Error while searching.';
+                    console.error(e);
+                }
+            });
+        })();
+    </script>
+</div>
+</body>
+</html>

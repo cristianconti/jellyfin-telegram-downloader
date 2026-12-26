@@ -1,0 +1,4 @@
+C:\Users\cristian\Documents\startboard\jellyfin-telegram-downloader\out\Jellyfin.Plugin.TelegramDownloader.dll
+C:\Users\cristian\Documents\startboard\jellyfin-telegram-downloader\out\Jellyfin.Plugin.TelegramDownloader.deps.json
+C:\Users\cristian\Documents\startboard\jellyfin-telegram-downloader\out\Jellyfin.Plugin.TelegramDownloader.pdb
+C:\Users\cristian\Documents\startboard\jellyfin-telegram-downloader\out\WTelegramClient.dll
