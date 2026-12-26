@@ -12,11 +12,11 @@ using System.Reflection;
 
 [assembly: System.Reflection.AssemblyCompanyAttribute("cconti")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
-[assembly: System.Reflection.AssemblyFileVersionAttribute("12.4.0.7")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("12.4.0.7+e78ded1fd87eb601419e87f154446f2ba9d50c39")]
+[assembly: System.Reflection.AssemblyFileVersionAttribute("12.4.0.8")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("12.4.0.8+b34916ee4ed0d2a80fb38d46b2743b437fe991ae")]
 [assembly: System.Reflection.AssemblyProductAttribute("Jellyfin.Plugin.TelegramDownloader")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Jellyfin.Plugin.TelegramDownloader")]
-[assembly: System.Reflection.AssemblyVersionAttribute("12.4.0.7")]
+[assembly: System.Reflection.AssemblyVersionAttribute("12.4.0.8")]
 [assembly: System.Reflection.AssemblyMetadataAttribute("RepositoryUrl", "https://github.com/cristianconti/jellyfin-telegram-downloader/")]
 
 // Generato dalla classe WriteCodeFragment di MSBuild.

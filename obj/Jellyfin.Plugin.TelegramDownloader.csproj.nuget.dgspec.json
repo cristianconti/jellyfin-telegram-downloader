@@ -5,7 +5,7 @@
   },
   "projects": {
     "C:\\Users\\cristian\\Documents\\startboard\\jellyfin-telegram-downloader\\Jellyfin.Plugin.TelegramDownloader.csproj": {
-      "version": "12.4.0.7",
+      "version": "12.4.0.8",
       "restore": {
         "projectUniqueName": "C:\\Users\\cristian\\Documents\\startboard\\jellyfin-telegram-downloader\\Jellyfin.Plugin.TelegramDownloader.csproj",
         "projectName": "Jellyfin.Plugin.TelegramDownloader",

@@ -9,9 +9,9 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
-    <Version>12.4.0.7</Version>
-    <AssemblyVersion>12.4.0.7</AssemblyVersion>
-    <FileVersion>12.4.0.7</FileVersion>
+    <Version>12.4.0.8</Version>
+    <AssemblyVersion>12.4.0.8</AssemblyVersion>
+    <FileVersion>12.4.0.8</FileVersion>
     <Authors>Gemini &amp; Cristian Conti</Authors>
     <Company>cconti</Company>
     <RepositoryUrl>https://github.com/cristianconti/jellyfin-telegram-downloader/</RepositoryUrl>

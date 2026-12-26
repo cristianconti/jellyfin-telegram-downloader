@@ -5,7 +5,7 @@
   "overview": "Search and download media files from Telegram channels and groups directly into Jellyfin libraries.",
   "owner": "Gemini & Cristian Conti",
   "category": "General",
-  "version": "12.4.0.7",
+  "version": "12.4.0.8",
   "targetAbi": "10.9.0.0",
   "status": "Active",
   "imagePath": "thumb.jpg"
