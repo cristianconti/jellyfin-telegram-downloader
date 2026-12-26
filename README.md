@@ -16,5 +16,6 @@ I didn’t write a single line of code—I envy those who can—but it works, an
 
 2) Copy all files inside the "out" folder. (all other folders and files are needed if you want to modify and compile your version.
 
-3) restart jellyfin
+3) Restart jellyfin
+
 
