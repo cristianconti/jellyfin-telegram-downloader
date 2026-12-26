@@ -18,4 +18,8 @@ I didn’t write a single line of code—I envy those who can—but it works, an
 
 3) Restart Jellyfin
 
+### Configuration
 
+1) Insert your API ID and API hash (from my.telegram.org), telephone number, then save and connect. Next time it will connect to Telegram automatically.
+2) Search, select library and eventually create a subfolder (or something like series_name/s1/), and download.
+3) At the end, Jellyfin will rescan library for new media.
