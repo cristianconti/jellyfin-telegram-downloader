@@ -14,8 +14,8 @@ I didn’t write a single line of code—I envy those who can—but it works, an
 
 1) Create a folder in your plugin folder named "jellyfin-telegram-downloader"
 
-2) Copy all files inside the "out" folder. (all other folders and files are needed if you want to modify and compile your version.
+2) Copy all "out" folder files inside the "jellyfin-telegram-downloader" folder. (all other folders and files in the repo are needed if you want to modify and compile your version).
 
-3) Restart jellyfin
+3) Restart Jellyfin
 
 
