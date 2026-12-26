@@ -9,3 +9,12 @@ I realized that Antigravity could solve this specific problem of mine.
 If you have a similar issue, feel free to use it.
 
 I didn’t write a single line of code—I envy those who can—but it works, and it solves my problem.
+
+### Installation
+
+1) Create a folder in your plugin folder named "jellyfin-telegram-downloader"
+
+2) Copy all files inside the "out" folder. (all other folders and files are needed if you want to modify and compile your version.
+
+3) restart jellyfin
+
